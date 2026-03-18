@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+        //1 - Crie uma bomba relógio (usando somente código - para deixar claro!) cuja contagem regressiva vá de 30 a 0. No final da repetição escreva 
+        // "EXPLOSÃO".
+
+        for (var i = 30; i > -1; i--) {
+            alert("Tempo para explosão: " + i + "s");
+        }
+        alert("Bum");
+
+        /*
+        2 - Escreva um algoritmo para ler 2 valores informados pelo usuário e enquanto o segundo valor informado for igual ou menor que ZERO,
+        deve ser lido um novo valor, mas para a mesma variável. Ou seja, para o segundo valor não pode ser aceito o valor zero nem um valor negativo.
+        O seu programa deve imprimir o resultado da divisão do primeiro valor lido pelo segundo valor e exibir o resultado ao usuário.*/
+
+        var num1 = parseInt(prompt("Digite o primeiro inteiro: "));
+        var num2 = parseInt(prompt("Digite o segundo inteiro: "));
+        while (num2 <= 0) {
+            num2 = parseInt(prompt("O segundo número deve ser maior que zero, digite novamente: "));
+        }
+
+        alert("Divisão entre " + num1 + " e " + num2 + " é: " + (num1 / num2));
+        /*3 - Escreva um algoritmo para imprimir os números de 1 (inclusive) a 10 (inclusive) em ordem decrescente.
+        Exemplo: 10, 9, 8, 7, 6, 5, 4, 3, 2, 1*/
+
+        for (var i = 10; i > 0; i--) {
+            alert(i);
+        }
+
+        /*4 - Faça um algoritmo que calcule e escreva a média aritmética dos números inteiros entre 15 (inclusive) e 100 (inclusive).*/
+
+        var soma = parseInt("0");
+        var denominador = parseInt("0");
+        for (var i = 15; i < 101; i++) {
+            soma += parseInt(i);
+            denominador++;
+        }
+
+        alert("Média aritmética entre 15 e 100 é: " + (soma / denominador));
+
+        /*5 - Faça um algoritmo que calcule e escreva a média aritmética dos dois números inteiros informados pelo usuário e todos os números inteiros entre eles.
+        Considere que o primeiro sempre será menor que o segundo.*/
+
+        var num1 = parseInt(prompt("Digite o primeiro inteiro: "));
+        var num2 = parseInt(prompt("Digite o segundo inteiro: "));
+
+        var soma = parseInt("0");
+        var denominador = parseInt("0");
+        for (var num1 = num1; num1 < num2 + 1; num1++) {
+            soma += parseInt(num1);
+            denominador++;
+        }
+
+        alert("Média aritmética: " + (soma / denominador));
+
+        /*6 - Escreva um programa para ler 2 notas de um aluno, calcular e imprimir a média final. Considere que a nota de aprovação é 9,5.
+        Logo após escrever a mensagem "Calcular a média de outro aluno Sim/Não?" e solicitar um resposta.
+        Se a resposta for "S", o programa deve ser executado novamente, caso contrário deve ser encerrado exibindo a quantidade de alunos aprovados.*/
+
+        var continuar = "S";
+        var quantAprovados = parseInt("0");
+
+        while (continuar.toUpperCase() === "S") {
+            var nota1 = parseInt(prompt("Digite a primeira nota: "));
+            var nota2 = parseInt(prompt("Digite a segunda nota: "));
+            var media = (nota1 + nota2) / 2;
+            if (media >= 9.5) {
+                alert("Aluno aprovado");
+                quantAprovados++;
+            } else {
+                alert("Aluno reprovado");
+            }
+            var continuar = prompt("Calcular a média de outro aluno Sim/Não?");
+        }
+        alert("A quantidade de alunos aprovados é " + quantAprovados);
+
+
+        /*7 - Escreva um algoritmo para ler as notas de avaliações de um aluno, calcule e imprima a média (simples) desse aluno.
+        Só devem ser aceitos valores válidos durante a leitura (0 a 10) para cada nota. São 6 notas ao total.
+        Caso o valor informado para qualquer uma das notas esteja fora do limite estabelecido, deve ser solicitado um novo valor ao usuário.*/
+        var nota1 = parseInt("-1");
+        var nota2 = parseInt("-1");
+        var nota3 = parseInt("-1");
+        var nota4 = parseInt("-1");
+        var nota5 = parseInt("-1");
+        var nota6 = parseInt("-1");
+
+        while (nota1 < 0 || nota1 > 10) {
+            nota1 = prompt("Digite a nota: ");
+        }
+
+        while (nota2 < 0 || nota2 > 10) {
+            nota2 = prompt("Digite a nota: ");
+        }
+
+        while (nota3 < 0 || nota3 > 10) {
+            nota3 = prompt("Digite a nota: ");
+        }
+
+        while (nota4 < 0 || nota4 > 10) {
+            nota4 = prompt("Digite a nota: ");
+        }
+
+        while (nota5 < 0 || nota5 > 10) {
+            nota5 = prompt("Digite a nota: ");
+        }
+
+        while (nota6 < 0 || nota6 > 10) {
+            nota6 = prompt("Digite a nota: ");
+        }
+
+        alert("Média final: " + (nota1 + nota2 + nota3 + nota4 + nota5 + nota6) / 6);
+
+        /*8 - Ler um valor N e imprimir todos os valores inteiros entre 1 (inclusive) e N (inclusive). Considere que o N será sempre maior que ZERO.
+        N  é um valor informado pelo usuário*/
+
+        var N = parseInt(prompt("Digite o valor de N: "));
+
+        for (var i = 1; i < N + 1; i++) {
+            alert(i);
+        }
+
+        //9 - Escreva um algoritmo para imprimir os 10 primeiros números inteiros maiores que 100.
+        for (var i = 101; i < 111; i++) {
+            alert(i);
+        }
+
+        /*10 - Escreva um programa em que o usuário informe 10 valores e escreva quantos desses valores lidos estão entre os números 24 e 42
+        (incluindo os valores 24 e 42) e quantos deles estão fora deste intervalo.*/
+        var dentro = 0;
+        var fora = 0;
+
+        for (var i = 1; i <= 10; i++) {
+            var valor = parseFloat(prompt("Informe o valor " + i + ":"));
+            if (valor >= 24 && valor <= 42) {
+                dentro++;
+            } else {
+                fora++;
+            }
+        }
+        alert("Dentro do intervalo: " + dentro + "\nFora do intervalo: " + fora);
+
+        //11 - Escreva um programa para imprimir todas as tabuadas de 1 a N. N será informado pelo usuário.
+
+        var N = parseInt(prompt("Digite o valor de N: "));
+
+        for (var i = 1; i < N + 1; i++) {
+            for (var j = 0; j < 11; j++) {
+                console.log(j * i);
+            }
+        }
+
+    </script>
+
+</head>
+
+<body>
+
+</body>
+
+</html>
